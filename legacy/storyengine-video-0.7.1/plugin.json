@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "storyengine-video",
+  "version": "0.7.1",
+  "description": "Plugin D: legacy StoryEngine video assembly and resumable rendering; new standalone audio belongs to Plugin C.",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "StoryEngine Video · D",
+        "shortDescription": "Plugin D: assemble and render illustrated story videos.",
+        "longDescription": "Plugin D preserves the legacy video assembly and audio paths for existing projects. New standalone narration, character voices, music and SFX are assigned to the separately designed StoryEngine Audio Plugin C. This legacy engine does not yet consume the new C audio-master contract. Keep source, assets, auth and history intact.",
+        "developerName": "StoryEngine",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Use $storyengine-video:produce to make a narrated anime story video from my Novel and Visual projects."
+        ]
+      }
+    }
+  }
+}

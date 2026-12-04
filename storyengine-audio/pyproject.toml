@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "storyengine-audio"
+version = "0.2.1"
+description = "StoryEngine C narration, subtitles and source-linked audio scoring"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.14,<2", "soundfile>=0.12,<1", "psutil>=6,<8", "filelock>=3.16,<5"]
+
+[project.optional-dependencies]
+tts = ["mcp==1.28.0"]
+
+[project.scripts]
+storyengine-subtitles = "storyengine_audio.subtitles:main"
+storyengine-narrate = "storyengine_audio.narration:main"
+storyengine-audio = "storyengine_audio.production:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/storyengine_audio"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

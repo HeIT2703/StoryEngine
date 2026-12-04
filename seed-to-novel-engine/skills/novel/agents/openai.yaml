@@ -1,0 +1,4 @@
+interface:
+  display_name: "StoryEngine Novel"
+  short_description: "Write and resume complete novels with canon review"
+  default_prompt: "Use $novel to write a complete story from my seed and target duration."

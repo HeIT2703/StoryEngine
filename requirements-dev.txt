@@ -1,0 +1,8 @@
+# Shared local test tools. Production AI calls remain in the isolated Docker runtime.
+pytest==9.2.0
+ruff==0.17.4
+PyYAML==6.0.3
+jsonschema==4.26.0
+mcp==2.3.0
+Pillow==13.0.0
+psutil==7.2.2

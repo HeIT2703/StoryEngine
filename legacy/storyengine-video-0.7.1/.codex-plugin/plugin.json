@@ -1,0 +1,6 @@
+{
+  "name": "storyengine-video",
+  "version": "0.7.1",
+  "description": "Plugin D, StoryEngine Video: legacy video rendering. Standalone audio is assigned to the new Plugin C design.",
+  "skills": "./skills/"
+}

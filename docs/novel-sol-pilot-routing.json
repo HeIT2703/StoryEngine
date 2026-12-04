@@ -1,0 +1,25 @@
+{
+  "policy": "provider_roles_v1",
+  "name": "novel-sol-pilot-v1",
+  "network_retries": 5,
+  "providers": {
+    "nttcodex": {
+      "name": "NTT Codex",
+      "base_url": "https://nttcodex.com/v1",
+      "env_key": "NTTCODEX_API_KEY",
+      "wire_api": "responses",
+      "requires_openai_auth": false,
+      "supports_websockets": false
+    }
+  },
+  "routes": {
+    "sol_medium": {"provider_id": "nttcodex", "model": "gpt-6.1-sol", "effort": "medium"},
+    "sol_high": {"provider_id": "nttcodex", "model": "gpt-6.1-sol", "effort": "high"}
+  },
+  "plugins": {
+    "A": {
+      "default": "sol_medium",
+      "roles": {"state_repair_v2": "sol_high"}
+    }
+  }
+}

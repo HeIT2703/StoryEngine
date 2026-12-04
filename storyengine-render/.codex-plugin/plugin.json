@@ -1,0 +1,6 @@
+{
+  "name": "storyengine-video",
+  "version": "1.2.0",
+  "description": "StoryEngine D. Render synced Visual B and Audio C handoffs on the Windows host.",
+  "skills": "./skills/"
+}

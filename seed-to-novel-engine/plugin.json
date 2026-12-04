@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "seed-to-novel-engine",
+  "version": "4.11.10",
+  "description": "Create three-part audio scripts with scene writing, agent literary review, selective editing and durable usage receipts.",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "onboardingSkill": "./skills/novel-setup/SKILL.md",
+      "interface": {
+        "displayName": "StoryEngine Novel",
+        "shortDescription": "Write, review and resume complete audio novels.",
+        "longDescription": "A Python engine for isolated Codex CLI. Plans an earned ending, writes and verifies each chapter, tracks character knowledge and payoffs, and exports an audio-ready manuscript. Uses the existing env-key model provider without importing host credentials.",
+        "developerName": "StoryEngine",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Use $seed-to-novel-engine:novel-setup to check this installation.",
+          "Use $seed-to-novel-engine:novel to write a complete story from my seed."
+        ]
+      }
+    }
+  }
+}

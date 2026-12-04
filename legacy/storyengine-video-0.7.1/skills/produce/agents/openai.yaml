@@ -1,0 +1,4 @@
+interface:
+  display_name: "StoryEngine Video"
+  short_description: "Build narrated anime videos with chapters"
+  default_prompt: "Use $storyengine-video:produce to turn my Novel and Visual projects into a narrated anime story video."

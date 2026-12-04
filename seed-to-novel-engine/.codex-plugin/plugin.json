@@ -1,0 +1,6 @@
+{
+  "name": "seed-to-novel-engine",
+  "version": "4.11.10",
+  "description": "Resumable, agent-reviewed original novels through Codex CLI.",
+  "skills": "./skills/"
+}

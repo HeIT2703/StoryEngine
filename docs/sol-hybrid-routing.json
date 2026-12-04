@@ -1,0 +1,93 @@
+{
+  "policy": "provider_roles_v1",
+  "name": "sol-visual-medium-v3",
+  "network_retries": 5,
+  "providers": {
+    "nttcodex": {
+      "name": "NTT Codex",
+      "base_url": "https://nttcodex.com/v1",
+      "env_key": "NTTCODEX_API_KEY",
+      "wire_api": "responses",
+      "requires_openai_auth": false,
+      "supports_websockets": false
+    },
+    "proxypal": {
+      "name": "ProxyPal",
+      "base_url": "http://host.docker.internal:8317/v1",
+      "env_key": "PROXYPAL_API_KEY",
+      "wire_api": "responses",
+      "requires_openai_auth": false,
+      "supports_websockets": false
+    }
+  },
+  "routes": {
+    "paid": {
+      "provider_id": "nttcodex",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    "bulk": {
+      "provider_id": "proxypal",
+      "model": "gpt-6-luna",
+      "effort": "high"
+    },
+    "backup_bulk": {
+      "provider_id": "nttcodex",
+      "model": "gpt-6-luna",
+      "effort": "high"
+    }
+  },
+  "plugins": {
+    "A": {
+      "default": "paid",
+      "roles": {
+        "state_extractor": "bulk",
+        "state_extractor_patch_v1": "bulk",
+        "state_repair_v2": "bulk",
+        "state_repair": "bulk",
+        "outro_cta": "bulk"
+      }
+    },
+    "B": {
+      "default": "paid",
+      "roles": {
+        "scene_shots_v3": "paid",
+        "scene_shots_v4": "paid",
+        "scene_shots_v5": "paid",
+        "scene_shots_v6": "paid",
+        "scene_shots_v7": "paid",
+        "scene_shot_patch_v1": "paid",
+        "scene_shot_patch_v2": "paid",
+        "scene_shot_patch_v3": "paid",
+        "scene_director_v3": "paid",
+        "scene_director_v4": "paid",
+        "scene_director_v5": "paid",
+        "scene_director_v6": "paid",
+        "scene_plan_review_v1": "paid",
+        "scene_plan_review_v2": "paid",
+        "scene_plan_repair_v1": "paid",
+        "visual_world_design_v1": "paid",
+        "visual_prop_design_v1": "paid",
+        "visual_cast_design_v1": "paid",
+        "bible": "paid",
+        "bible_from_novel": "paid"
+      },
+      "opening_roles": {
+        "scene_director_v6": "paid",
+        "scene_plan_review_v2": "paid"
+      }
+    }
+  },
+  "billing": {
+    "policy": "input_only_user_rates_v1",
+    "source": "User supplied 2026-11-15; estimated range, not an invoice",
+    "providers": {
+      "nttcodex": {
+        "input_vnd_per_million_min": 200,
+        "input_vnd_per_million_max": 500,
+        "output_vnd_per_million": 0,
+        "cached_input": "standard_input"
+      }
+    }
+  }
+}

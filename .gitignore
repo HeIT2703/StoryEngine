@@ -1,0 +1,22 @@
+.venv-dev/
+.cleanup-work/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+*.egg-info/
+verification/
+output/
+reports/
+dist/
+.env
+*.env
+auth.json
+keys.json
+*.log
+
+# Local caches, environments, and downloaded runtime models
+.cache/
+.runtime/
+.venv*/

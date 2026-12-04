@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "story-to-manhua",
+  "version": "3.18.0",
+  "description": "Novel-linked canonical characters and semantic MOSS anime frames with clean captions or positioned layouts.",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "StoryEngine Visual",
+        "shortDescription": "Novel-linked characters and source-faithful MOSS anime frames.",
+        "longDescription": "Import Novel canonical profiles and the exact spoken edition. Generate isolated character references, group compatible narration into expressive anime frames, and author a clean MOSS caption or positioned Layout in the same shot task. Dense dramatic opening, source-linked continuity, MOSS Anime Turbo AIO at 4 steps, actual whole-image reference mapping, one generation per asset, no image QA or regeneration, and audio-cue timelines.",
+        "developerName": "StoryEngine",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Use $story-to-manhua:illustrate to turn my story into full-color 16:9 anime frames."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "StoryEngine Visual"
+  short_description: "Create consistent full-color anime story frames"
+  default_prompt: "Use $story-to-manhua:illustrate to create character references and detailed full-color 16:9 anime illustrations from my story."

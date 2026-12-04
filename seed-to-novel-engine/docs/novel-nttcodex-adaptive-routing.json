@@ -1,0 +1,62 @@
+{
+  "policy": "provider_roles_v1",
+  "name": "novel-nttcodex-adaptive-v1",
+  "network_retries": 5,
+  "providers": {
+    "nttcodex": {
+      "name": "NTT Codex",
+      "base_url": "https://nttcodex.com/v1",
+      "env_key": "NTTCODEX_API_KEY",
+      "wire_api": "responses",
+      "requires_openai_auth": false,
+      "supports_websockets": false
+    },
+    "proxypal": {
+      "name": "ProxyPal",
+      "base_url": "http://host.docker.internal:8317/v1",
+      "env_key": "PROXYPAL_API_KEY",
+      "wire_api": "responses",
+      "requires_openai_auth": false,
+      "supports_websockets": false
+    }
+  },
+  "routes": {
+    "sol_medium": {
+      "provider_id": "nttcodex",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    "sol_high": {
+      "provider_id": "nttcodex",
+      "model": "gpt-6.1-sol",
+      "effort": "high"
+    },
+    "luna_high": {
+      "provider_id": "proxypal",
+      "model": "gpt-6-luna",
+      "effort": "high"
+    }
+  },
+  "plugins": {
+    "A": {
+      "default": "sol_medium",
+      "roles": {
+        "plan_review": "sol_high",
+        "intro_hook": "sol_high",
+        "causal_audit_synthesis_v2": "sol_high",
+        "manuscript_edit_plan": "sol_high",
+        "edition_selection": "sol_high",
+        "state_extractor": "luna_high",
+        "state_extractor_patch_v1": "luna_high",
+        "state_repair": "luna_high",
+        "state_repair_v2": "luna_high",
+        "outro_cta": "luna_high"
+      },
+      "closing_roles": {
+        "beat_writer": "sol_high",
+        "beat_repair": "sol_high",
+        "scene_repair_patch_v2": "sol_high"
+      }
+    }
+  }
+}

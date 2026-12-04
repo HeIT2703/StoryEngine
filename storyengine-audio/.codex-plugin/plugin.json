@@ -1,0 +1,6 @@
+{
+  "name": "storyengine-audio",
+  "version": "0.2.1",
+  "description": "Produce narration, subtitles, background music and the audio timeline for StoryEngine.",
+  "skills": "./skills/"
+}

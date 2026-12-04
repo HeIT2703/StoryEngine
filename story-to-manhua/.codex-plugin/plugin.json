@@ -1,0 +1,6 @@
+{
+  "name": "story-to-manhua",
+  "version": "3.18.0",
+  "description": "Novel-linked canonical characters and semantic MOSS captions/Layouts for anime illustrations.",
+  "skills": "./skills/"
+}

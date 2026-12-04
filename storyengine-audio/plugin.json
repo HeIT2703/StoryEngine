@@ -1,0 +1,15 @@
+{
+  "name": "storyengine-audio",
+  "version": "0.2.1",
+  "description": "Plugin C for narration, subtitles and scene-specific audio scoring, operated by the Windows launcher.",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "StoryEngine Audio · C",
+        "shortDescription": "Produce narration, subtitles and a musical score.",
+        "category": "Productivity"
+      }
+    }
+  }
+}
